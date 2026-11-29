@@ -1,15 +1,15 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-  "name": "borski",
-  "description": "Travel hacking plugins by Borski. Flights, hotels, points, miles, awards.",
+  "name": "guimatheus92",
+  "description": "Fork of borski/travel-hacking-toolkit with a Google Flights date-sweep skill and local price history.",
   "owner": {
-    "name": "Michael Borohovski"
+    "name": "guimatheus92"
   },
   "plugins": [
     {
       "name": "travel-hacker",
       "source": "./",
-      "description": "AI-powered travel hacking with points, miles, and award flights. 42 skills + 7 MCP servers for flight search, hotel comparison, loyalty balance tracking, and award optimization across 27 mileage programs.",
+      "description": "AI-powered travel hacking with points, miles, and award flights. 43 skills + 7 MCP servers for flight search, hotel comparison, loyalty balance tracking, and award optimization across 27 mileage programs.",
       "author": {
         "name": "Michael Borohovski"
       },

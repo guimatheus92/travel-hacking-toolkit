@@ -4,6 +4,21 @@ AI-powered travel hacking with points, miles, and award flights. Drop-in skills 
 
 Ask your AI to find you a 60,000-mile business class flight to Tokyo. It'll search award availability across 27 mileage programs, compare against cash prices, check your loyalty balances, and tell you the best play.
 
+## Fork additions (guimatheus92)
+
+This fork adds two things on top of upstream:
+
+- **`google-flights-sweep` skill.** Cheapest round trip anywhere in a date window (for example any dates from May to August), optionally on one airline, with no browser, API key or MCP. Every search is saved in a local SQLite database (`~/.gflights/prices.db`), so `gflights.py history` shows how prices move day by day. A scheduled job can collect one snapshot per day. Full guide: [docs/google-flights-sweep.md](docs/google-flights-sweep.md).
+
+  ```bash
+  py plugins/travel-hacking-toolkit/skills/google-flights-sweep/scripts/gflights.py sweep GRU LAX --from 2027-05-01 --to 2027-08-31 --airlines LA
+  py plugins/travel-hacking-toolkit/skills/google-flights-sweep/scripts/gflights.py history GRU LAX
+  ```
+
+- **Windows fix.** `.claude-plugin/plugin.json` points `skills` straight at `plugins/travel-hacking-toolkit/skills`. On Windows the root `skills` symlink is checked out as a plain text file, so upstream loads none of its skills there.
+
+Install this fork from a local clone with `claude plugin marketplace add <path-to-clone>` and `claude plugin install travel-hacker@guimatheus92`. To pull upstream changes: `git fetch upstream && git merge upstream/main`.
+
 ## Quick Start
 
 ### Install via plugin (no clone)
@@ -181,6 +196,7 @@ Start here: the **orchestration skills** call everything else automatically.
 |-------|-------------|---------|
 | **duffel** | Primary cash prices. Real GDS per-fare-class data. | Duffel |
 | **google-flights** | Browser-automated Google Flights. All airlines including Southwest. | None (requires agent-browser) |
+| **google-flights-sweep** | Cheapest round trip over a date window via plain HTTP, with local SQLite price history. | None (free) |
 | **ignav** | Fast REST API cash prices. Market selection for arbitrage. | Ignav (1,000 free) |
 | **seatmaps** | Aircraft seat maps, cabin dimensions, seat recommendations. | None (requires agent-browser) |
 | **seats-aero** | Award availability across 27 mileage programs. Partner API, plus the official MCP (keyless for the next 60 days, Pro sign-in for live search and alerts). | Seats.aero Pro/Partner (MCP free for 60 days) |
